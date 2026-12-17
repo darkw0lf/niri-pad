@@ -1,0 +1,17 @@
+[package]
+name = "niri-pad"
+version = "0.1.0"
+edition = "2024"
+description = "Bloc-notes posé sur le bureau de niri (wlr-layer-shell, iced)"
+
+[dependencies]
+iced = { version = "0.14", features = ["tokio"] }
+iced_layershell = "0.19"
+
+[profile.release]
+lto = true
+strip = true
+
+# iced_exdevtools 0.19.1 ne compile pas avec winit-core récent (match non exhaustif).
+[patch.crates-io]
+iced_exdevtools = { path = "vendor/iced_exdevtools" }
